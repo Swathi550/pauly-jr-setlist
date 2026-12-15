@@ -7,15 +7,12 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  RotateCcw,
   TriangleAlert,
   Users,
   X,
 } from 'lucide-react'
-import ConfirmDialog from '../common/ConfirmDialog'
 import ToastViewport from '../common/ToastViewport'
 import { useCallSheet } from '../../hooks/useCallSheetStore'
-import { useToast } from '../../hooks/useToast'
 import paulyLogo from '../../assets/pauly-jr-logo.jpg'
 import reelImg from '../../assets/studio-reel.jpg'
 import studioBackdrop from '../../assets/studio-backdrop.jpg'
@@ -47,9 +44,7 @@ export function Wordmark({ label = 'Pauly Jr. Pictures — Setlist home' }) {
 export default function AppShell({ route, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
-  const [confirmingReset, setConfirmingReset] = useState(false)
-  const { saveFailed, resetToDemo } = useCallSheet()
-  const { notify } = useToast()
+  const { saveFailed } = useCallSheet()
 
   useEffect(() => setMenuOpen(false), [route])
   useEffect(() => {
@@ -58,13 +53,6 @@ export default function AppShell({ route, children }) {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
-
-  const handleReset = () => {
-    resetToDemo()
-    setConfirmingReset(false)
-    notify('Demo data restored')
-    window.location.hash = '#/overview'
-  }
 
   return (
     <div
@@ -214,20 +202,6 @@ export default function AppShell({ route, children }) {
               })}
             </ul>
           </nav>
-
-          <div className={`relative z-10 pb-5 pt-2 ${collapsed ? 'px-2.5' : 'pl-3.5 pr-14'}`}>
-            <button
-              type="button"
-              onClick={() => setConfirmingReset(true)}
-              title={collapsed ? 'Reset Demo Data' : undefined}
-              className={`flex items-center rounded-xl text-xs font-medium text-[#D6D1C4] transition-colors hover:bg-white/10 hover:text-white ${
-                collapsed ? 'mx-auto h-10 w-10 justify-center' : 'w-full gap-2.5 px-3 py-2'
-              }`}
-            >
-              <RotateCcw aria-hidden="true" size={15} className="shrink-0" />
-              <span className={collapsed ? 'sr-only' : ''}>Reset Demo Data</span>
-            </button>
-          </div>
         </div>
 
         {/* Crisp golden diagonal edge accent */}
@@ -267,15 +241,6 @@ export default function AppShell({ route, children }) {
         </main>
       </div>
 
-      {confirmingReset && (
-        <ConfirmDialog
-          title="Reset to demo data?"
-          message="This replaces all shoot details, scenes and cast in this browser with the sample production. This can’t be undone."
-          confirmLabel="Reset data"
-          onConfirm={handleReset}
-          onCancel={() => setConfirmingReset(false)}
-        />
-      )}
       <ToastViewport />
     </div>
   )

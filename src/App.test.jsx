@@ -220,22 +220,6 @@ describe('Persistence', () => {
     expect(screen.getByText('Enter the production name.')).toBeInTheDocument()
     expect(stored().shoot.productionName).toBe('Malabar Tides')
   })
-
-  it('resets to demo data only after confirmation', async () => {
-    const user = userEvent.setup()
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ ...createDemoData(), shoot: { ...createDemoData().shoot, productionName: 'Mine' } }),
-    )
-    renderApp('details')
-    await user.click(screen.getByRole('button', { name: 'Reset to demo data' }))
-    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }))
-    expect(stored().shoot.productionName).toBe('Mine')
-
-    await user.click(screen.getByRole('button', { name: 'Reset to demo data' }))
-    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Reset data' }))
-    await waitFor(() => expect(stored().shoot.productionName).toBe('Malabar Tides'))
-  })
 })
 
 describe('Call sheet', () => {

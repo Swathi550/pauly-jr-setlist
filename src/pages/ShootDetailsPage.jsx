@@ -1,19 +1,17 @@
 import { useState } from 'react'
-import { Calendar, Check, Clapperboard, FileText, MapPin, RotateCcw, Users } from 'lucide-react'
+import { Calendar, Check, Clapperboard, FileText, MapPin, Users } from 'lucide-react'
 import Button from '../components/common/Button'
-import ConfirmDialog from '../components/common/ConfirmDialog'
 import Field from '../components/common/Field'
 import { useCallSheet } from '../hooks/useCallSheetStore'
 import { useToast } from '../hooks/useToast'
 import { hasErrors, validateShoot } from '../utils/validation'
 
 export default function ShootDetailsPage() {
-  const { shoot, updateShoot, resetToDemo } = useCallSheet()
+  const { shoot, updateShoot } = useCallSheet()
   const { notify } = useToast()
   const [values, setValues] = useState(shoot)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
-  const [confirmingReset, setConfirmingReset] = useState(false)
   const isDirty = JSON.stringify(values) !== JSON.stringify(shoot)
 
   const update = (field, value) => {
@@ -38,13 +36,6 @@ export default function ShootDetailsPage() {
     updateShoot(cleaned)
     setValues(cleaned)
     notify('Shoot details saved')
-  }
-
-  const handleReset = () => {
-    resetToDemo()
-    setConfirmingReset(false)
-    notify('Demo data restored')
-    window.location.hash = '#/overview'
   }
 
   return (
@@ -165,27 +156,7 @@ export default function ShootDetailsPage() {
             {isDirty && <p className="text-sm font-medium text-[#FFD50D]">You have unsaved changes.</p>}
           </div>
         </form>
-
-        <section className="mt-14 border-t border-white/10 pt-8">
-          <h2 className="text-2xl text-[#FAF6EA]">Demo data</h2>
-          <p className="mt-2 text-sm text-[#B8B09C]">
-            Replace everything in this browser with the sample production, “Malabar Tides”. Your current shoot details, scenes and cast will be lost.
-          </p>
-          <Button className="mt-5" icon={RotateCcw} onClick={() => setConfirmingReset(true)}>
-            Reset to demo data
-          </Button>
-        </section>
       </div>
-
-      {confirmingReset && (
-        <ConfirmDialog
-          title="Reset to demo data?"
-          message="This replaces all shoot details, scenes and cast in this browser with the sample production. This can’t be undone."
-          confirmLabel="Reset data"
-          onConfirm={handleReset}
-          onCancel={() => setConfirmingReset(false)}
-        />
-      )}
     </div>
   )
 }
