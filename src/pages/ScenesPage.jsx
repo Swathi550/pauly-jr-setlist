@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Film, Plus, Sparkles } from 'lucide-react'
+import { Film, Plus } from 'lucide-react'
 import Button from '../components/common/Button'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 import EmptyState from '../components/common/EmptyState'
@@ -42,7 +42,7 @@ export default function ScenesPage() {
 
   const actionButtons = (
     <div className="flex flex-wrap gap-3">
-      <Button variant="secondary" icon={Sparkles} onClick={() => setDialog({ mode: 'paste' })} className="rounded-xl px-4">
+      <Button variant="secondary" onClick={() => setDialog({ mode: 'paste' })} className="rounded-xl px-4">
         Paste scene list
       </Button>
       <Button variant="primary" icon={Plus} onClick={() => setDialog({ mode: 'add' })} className="rounded-xl px-5 shadow-md">
