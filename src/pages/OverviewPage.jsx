@@ -49,62 +49,43 @@ export default function OverviewPage() {
             </div>
           </section>
 
-          <dl className="mt-8 grid max-w-2xl grid-cols-1 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/15 bg-[#12100C]/75 shadow-xl backdrop-blur-md sm:grid-cols-[1.45fr_1fr_1fr] sm:divide-x sm:divide-y-0">
-            <a
-              href="#/callsheet"
-              className="group flex items-center gap-4 px-6 py-5 transition-colors hover:bg-white/[0.04]"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFD50D] text-[#060505] shadow-md transition-transform group-hover:scale-105">
-                <Clock aria-hidden="true" size={20} strokeWidth={2} />
+          <dl className="mt-8 flex max-w-2xl flex-wrap items-center gap-x-8 gap-y-5 border-y border-white/15 py-5 sm:flex-nowrap sm:gap-x-10">
+            <a href="#/callsheet" className="group flex items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFD50D]/60 text-[#FFD50D] transition-colors group-hover:bg-[#FFD50D] group-hover:text-[#060505]">
+                <Clock aria-hidden="true" size={18} strokeWidth={2} />
               </span>
               <div>
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B09C]">
                   General Crew Call
                 </dt>
-                <dd className="time mt-0.5 font-serif text-3xl font-bold leading-tight text-[#FFD50D]">
+                <dd className="time mt-1 font-serif text-3xl font-bold leading-none text-[#FFD50D]">
                   {formatTime(shoot.crewCall)}
                 </dd>
               </div>
             </a>
 
-            <a
-              href="#/scenes"
-              className="group flex items-center justify-between px-6 py-5 transition-colors hover:bg-white/[0.04]"
-            >
-              <div>
-                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B09C]">
-                  <Film aria-hidden="true" size={14} className="text-[#FFD50D]" />
-                  <span>Scenes</span>
-                </dt>
-                <dd className="mt-1 font-serif text-3xl font-bold leading-none text-[#FAF6EA] transition-colors group-hover:text-[#FFD50D]">
-                  {scenes.length}
-                </dd>
-              </div>
-              <ArrowRight
-                aria-hidden="true"
-                size={16}
-                className="text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-[#FFD50D]"
-              />
+            <span aria-hidden="true" className="hidden h-10 w-px bg-white/15 sm:block" />
+
+            <a href="#/scenes" className="group block">
+              <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B09C]">
+                <Film aria-hidden="true" size={13} className="text-[#FFD50D]" />
+                <span>Scenes</span>
+              </dt>
+              <dd className="mt-1 font-serif text-3xl font-bold leading-none text-[#FAF6EA] transition-colors group-hover:text-[#FFD50D]">
+                {scenes.length}
+              </dd>
             </a>
 
-            <a
-              href="#/cast"
-              className="group flex items-center justify-between px-6 py-5 transition-colors hover:bg-white/[0.04]"
-            >
-              <div>
-                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B09C]">
-                  <Users aria-hidden="true" size={14} className="text-[#FFD50D]" />
-                  <span>Cast</span>
-                </dt>
-                <dd className="mt-1 font-serif text-3xl font-bold leading-none text-[#FAF6EA] transition-colors group-hover:text-[#FFD50D]">
-                  {cast.length}
-                </dd>
-              </div>
-              <ArrowRight
-                aria-hidden="true"
-                size={16}
-                className="text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-[#FFD50D]"
-              />
+            <span aria-hidden="true" className="hidden h-10 w-px bg-white/15 sm:block" />
+
+            <a href="#/cast" className="group block">
+              <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B09C]">
+                <Users aria-hidden="true" size={13} className="text-[#FFD50D]" />
+                <span>Cast</span>
+              </dt>
+              <dd className="mt-1 font-serif text-3xl font-bold leading-none text-[#FAF6EA] transition-colors group-hover:text-[#FFD50D]">
+                {cast.length}
+              </dd>
             </a>
           </dl>
 
