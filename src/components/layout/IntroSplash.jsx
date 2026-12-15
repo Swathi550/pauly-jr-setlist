@@ -51,7 +51,7 @@ export default function IntroSplash({ onComplete }) {
       role="dialog"
       aria-modal="true"
       aria-label="Pauly Jr. Pictures studio intro"
-      className={`fixed inset-0 z-[100] overflow-hidden bg-[#060505] transition-opacity duration-300 print:hidden ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black transition-opacity duration-300 print:hidden ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
@@ -66,7 +66,7 @@ export default function IntroSplash({ onComplete }) {
         onPlay={applyPlaybackRate}
         onEnded={startExit}
         onError={finish}
-        className="h-full w-full object-cover object-center"
+        className="h-full w-full object-contain object-center [@media(min-aspect-ratio:4/3)]:object-cover"
       />
     </div>
   )
