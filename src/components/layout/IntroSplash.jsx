@@ -7,11 +7,14 @@ const FALLBACK_TIMEOUT_MS = 3800
 
 /**
  * Full-screen Pauly Jr. Pictures studio intro played cleanly on initial app entry.
- * Plays at 1.5x speed, covers the entire viewport edge-to-edge, and fades smoothly into the app.
+ * On portrait mobile screens, pairs a full-bleed blurred ambient spotlight layer
+ * with a softly feathered foreground video so 100% of the screen is covered
+ * without cropping the logo; on landscape screens, covers edge-to-edge directly.
  */
 export default function IntroSplash({ onComplete }) {
   const [exiting, setExiting] = useState(false)
-  const videoRef = useRef(null)
+  const mainVideoRef = useRef(null)
+  const ambientVideoRef = useRef(null)
   const completedRef = useRef(false)
 
   const finish = useCallback(() => {
@@ -24,15 +27,15 @@ export default function IntroSplash({ onComplete }) {
     setExiting(true)
   }, [])
 
-  const applyPlaybackRate = useCallback(() => {
-    const video = videoRef.current
-    if (!video) return
-    video.defaultPlaybackRate = PLAYBACK_RATE
-    video.playbackRate = PLAYBACK_RATE
+  const applyPlaybackRate = useCallback((el) => {
+    if (!el) return
+    el.defaultPlaybackRate = PLAYBACK_RATE
+    el.playbackRate = PLAYBACK_RATE
   }, [])
 
   useEffect(() => {
-    applyPlaybackRate()
+    applyPlaybackRate(mainVideoRef.current)
+    applyPlaybackRate(ambientVideoRef.current)
   }, [applyPlaybackRate])
 
   useEffect(() => {
@@ -51,22 +54,37 @@ export default function IntroSplash({ onComplete }) {
       role="dialog"
       aria-modal="true"
       aria-label="Pauly Jr. Pictures studio intro"
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black transition-opacity duration-300 print:hidden ${
+      className={`fixed inset-0 z-[100] h-dvh w-screen overflow-hidden bg-[#060505] transition-opacity duration-300 print:hidden ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
+      {/* Crisp foreground reveal, vertically feathered on portrait to merge into ambient light */}
       <video
-        ref={videoRef}
+        ref={mainVideoRef}
         src={introVideo}
         autoPlay
         muted
         playsInline
         preload="auto"
-        onLoadedMetadata={applyPlaybackRate}
-        onPlay={applyPlaybackRate}
+        onLoadedMetadata={(e) => applyPlaybackRate(e.currentTarget)}
+        onPlay={(e) => applyPlaybackRate(e.currentTarget)}
         onEnded={startExit}
         onError={finish}
-        className="h-full w-full object-contain object-center [@media(min-aspect-ratio:4/3)]:object-cover"
+        className="relative z-10 h-full w-full object-contain object-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_80%,transparent_100%)] [@media(min-aspect-ratio:4/3)]:object-cover [@media(min-aspect-ratio:4/3)]:[mask-image:none] [@media(min-aspect-ratio:4/3)]:[-webkit-mask-image:none]"
+      />
+
+      {/* Ambient full-screen layer behind so portrait mobile screens have full spotlight & bokeh coverage */}
+      <video
+        ref={ambientVideoRef}
+        src={introVideo}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        onLoadedMetadata={(e) => applyPlaybackRate(e.currentTarget)}
+        onPlay={(e) => applyPlaybackRate(e.currentTarget)}
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-125 object-cover object-center opacity-85 blur-xl [@media(min-aspect-ratio:4/3)]:hidden"
       />
     </div>
   )
